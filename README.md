@@ -145,6 +145,20 @@ python -m src.cli export-parquet --db data/probes.sqlite --out data/probes.parqu
 
 The report includes endpoint overview, error rate, p50/p95/p99 latency, jitter summary, and top latency spikes.
 
+## Example Local Validation Result
+
+Raw probe databases and Parquet files are ignored by Git because they are environment-specific time-series artifacts. A one-batch validation run from the local machine produced results shaped like this:
+
+| target | status | observed result |
+|:--|--:|:--|
+| kraken_rest | 200 | HTTP response timing captured successfully |
+| kraken_ws |  | WebSocket connection and first message timing captured successfully |
+| cloudflare | 200 | Baseline HTTP timing captured successfully |
+| binance_rest | 451 | Endpoint returned a region/policy response, still captured as HTTP timing data |
+| binance_ws | 451 | WebSocket rejected by endpoint policy and stored as a probe error |
+
+That behavior is intentional: policy responses, geofencing, timeouts, and handshake failures are part of real network-path observation and should be recorded rather than hidden.
+
 ## Launch the Dashboard
 
 ```bash
@@ -229,4 +243,3 @@ Run syntax checks and tests:
 python -m compileall src tests
 pytest
 ```
-
