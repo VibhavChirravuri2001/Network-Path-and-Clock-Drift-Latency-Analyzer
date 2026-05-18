@@ -1,0 +1,37 @@
+targets:
+  - name: binance_ws
+    type: websocket
+    region: local
+    url: wss://stream.binance.com:9443/ws/btcusdt@trade
+    timeout_s: 10
+
+  - name: kraken_ws
+    type: websocket
+    region: local
+    url: wss://ws.kraken.com/v2
+    websocket_subscribe:
+      method: subscribe
+      params:
+        channel: ticker
+        symbol:
+          - BTC/USD
+    timeout_s: 10
+
+  - name: binance_rest
+    type: http
+    region: local
+    url: https://api.binance.com/api/v3/time
+    timeout_s: 10
+
+  - name: kraken_rest
+    type: http
+    region: local
+    url: https://api.kraken.com/0/public/Time
+    timeout_s: 10
+
+  - name: cloudflare
+    type: http
+    region: local
+    url: https://www.cloudflare.com
+    timeout_s: 10
+
